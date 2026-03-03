@@ -16,8 +16,9 @@ class AuthController extends Controller
         $credentials = $request->validated();
 
         $user = User::where('email', $credentials['email'])->first();
+        // dd($user->password, Hash::make($credentials['password']));
 
-        if($user || !Hash::check($credentials['password'], $user->password)) {
+        if(!$user || !Hash::check($credentials['password'], $user->password)) {
             return ApiResponse::error(
                 'Invalid Credentials',
                 Response::HTTP_UNAUTHORIZED
